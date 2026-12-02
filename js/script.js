@@ -1,6 +1,6 @@
 /* ============================================================
    PRESENCIA · Tienda de Ropa — js/script.js
-   Diseño y desarrollo: JX Company
+   Diseño y desarrollo: JX Enterprise
    Vanilla JS · Sin dependencias
    ============================================================ */
 (function () {

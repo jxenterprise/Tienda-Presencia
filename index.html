@@ -40,6 +40,11 @@
   <link rel="apple-touch-icon" href="img/logos/apple-touch-icon.png">
   <meta name="theme-color" content="#0d0b08">
 
+  <!-- Manifiesto PWA: permite "Agregar a pantalla de inicio" en móvil con el
+       nombre, los colores y el ícono correctos de la marca (no el screenshot
+       genérico que pone el navegador por defecto). -->
+  <link rel="manifest" href="/site.webmanifest">
+
   <!-- Sitemap -->
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 
@@ -47,17 +52,21 @@
   <!-- Imagen LCP del hero con prioridad alta -->
   <link rel="preload" as="image" href="img/logos/logo-presencia.webp" fetchpriority="high">
 
-  <!-- Google Fonts no bloqueantes (Cinzel = elegancia del logo, Great Vibes = caligrafía "Dios es mi guía", Montserrat = cuerpo) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-  <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap">
-  </noscript>
+  <!-- Tipografías AUTO-HOSPEDADAS (Cinzel = elegancia del logo, Great Vibes =
+       caligrafía "Dios es mi guía", Montserrat = cuerpo).
+       Ya NO se cargan desde Google: servirlas desde nuestro propio dominio evita
+       enviarle la IP de cada visitante a Google en EE.UU. (transmisión internacional
+       que habría que declarar legalmente) y elimina 2 conexiones externas de la
+       ruta crítica, así que además carga más rápido. Ver css/fuentes.css.
+       Las 2 fuentes del primer render se precargan para que el texto no "salte". -->
+  <link rel="preload" as="font" type="font/woff2" href="css/fuentes/cinzel-500-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="css/fuentes/montserrat-400-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="css/fuentes.css?v=13">
 
   <link rel="stylesheet" href="css/styles.css?v=13">
+  <link rel="stylesheet" href="css/legal.css?v=13">
   <script src="js/script.js?v=13" defer></script>
+  <script src="js/cookies.js?v=13" defer></script>
 
   <!-- ============ JSON-LD (datos estructurados) ============ -->
   <script type="application/ld+json">
@@ -83,6 +92,8 @@
         "image": "https://presenciamodactg.com/img/logos/og-image.jpg",
         "logo": "https://presenciamodactg.com/img/logos/favicon.png",
         "founder": { "@type": "Person", "name": "Moisés Escalante" },
+        "telephone": "+573008207862",
+        "email": "tiendapresenciacartagena@gmail.com",
         "currenciesAccepted": "COP",
         "priceRange": "$$",
         "address": {
@@ -104,6 +115,42 @@
           "https://www.facebook.com/profile.php?id=61591960711304",
           "https://www.tiktok.com/@presenciamodacartagena"
         ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://presenciamodactg.com/#preguntas",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Hacen domicilios?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sí. Dentro de Cartagena el domicilio es gratis. También llevamos pedidos a municipios cercanos; en ese caso el domicilio tiene un costo que depende de la distancia y te lo confirmamos por WhatsApp antes de despachar. No hacemos envíos a otras ciudades del país. La hora de entrega la coordinamos contigo por WhatsApp." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo puedo pagar?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Aceptamos efectivo, Nequi, Daviplata y transferencia bancaria. En los domicilios pagas en el momento de recibir tu pedido, nunca por adelantado." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Por qué no aparecen los precios ni las tallas en la página?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Porque preferimos atenderte de forma personal y la disponibilidad cambia rápido. Escríbenos por WhatsApp al +57 300 820 7862 con la foto de la prenda que te gustó y te confirmamos precio, talla y disponibilidad al momento." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Puedo cambiar una prenda si no me queda o no me gustó?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sí. Tienes 15 días calendario desde que recibes la prenda para cambiarla por otra o pedir la devolución de tu dinero. La prenda debe estar sin usar, sin lavar y con sus etiquetas, y debes mostrar la factura, el recibo o el chat de WhatsApp de tu compra. Si pides el dinero, te lo devolvemos por el mismo medio con que pagaste en máximo 5 días hábiles." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Dónde queda la tienda y en qué horario atienden?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Estamos en Mz S Lote 11, Cl 10B, barrio Nuevo Campestre, Cartagena de Indias. Atendemos todos los días de 8:00 a.m. a 7:00 p.m." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Las prendas tienen garantía?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sí. Todas nuestras prendas tienen garantía de un año por defectos de fabricación, como costuras que se abren o cremalleras y apliques defectuosos. No cubre el desgaste normal por uso ni los daños por lavado incorrecto. Escríbenos por WhatsApp con fotos del defecto y te indicamos cómo proceder." }
+          }
+        ]
       }
     ]
   }
@@ -111,6 +158,11 @@
 </head>
 
 <body>
+
+  <!-- Salto de accesibilidad: primer elemento enfocable de la página. Invisible
+       hasta que alguien navega con teclado (Tab) y lo enfoca; permite saltarse el
+       header y el menú para ir directo al contenido. Estilos en .skip-link. -->
+  <a href="#contenido" class="skip-link">Saltar al contenido</a>
 
   <!-- ============ HEADER / NAVEGACIÓN ============ -->
   <header class="header" id="header">
@@ -145,7 +197,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="contenido">
 
     <!-- ============ HERO ============ -->
     <section class="hero" id="inicio">
@@ -162,6 +214,15 @@
           <a href="#catalogo" class="btn btn-borde">Ver catálogo</a>
         </div>
 
+        <!-- ▼▼▼ ZONA EDITABLE · TEXTOS ▼▼▼
+             QUÉ CAMBIAR: el título principal y la frase de bienvenida del inicio.
+             CÓMO: cambia solo el texto que está entre > y < sin borrar las etiquetas.
+             LÍMITE: la frase no debe pasar de 3 renglones; si es más larga se descuadra en celular.
+             ⚠ SE REPITE EN: la palabra "PRESENCIA" y la descripción también aparecen en el
+               el título, la meta description, el Open Graph y el JSON-LD de la cabecera de index.html.
+               SI CAMBIA EL MENSAJE PRINCIPAL, HAY QUE ACTUALIZARLOS TAMBIÉN (los hace JX Enterprise).
+             NO TOCAR: class, div, span, ni nada fuera de esta zona.
+        -->
         <div class="hero-texto-resto">
           <h1 class="hero-titulo">
             PRESENCIA
@@ -174,6 +235,7 @@
             en el barrio Nuevo Campestre.
           </p>
         </div>
+        <!-- ▲▲▲ FIN ZONA EDITABLE · TEXTOS ▲▲▲ -->
 
         <ul class="hero-sellos" aria-label="Beneficios de comprar en Presencia">
           <li>✓ Compras confiables</li>
@@ -211,8 +273,21 @@
           <a href="#cat-camisetas" class="cat-filtro">Camisetas</a>
           <a href="#cat-gorras" class="cat-filtro">Gorras</a>
           <a href="#cat-pantalonetas" class="cat-filtro">Pantalonetas</a>
-          <a href="#cat-conjuntos" class="cat-filtro">Conjuntos</a>
         </div>
+
+        <!-- ▼▼▼ ZONA EDITABLE · PRODUCTOS ▼▼▼
+             QUÉ CAMBIAR: la cantidad de modelos de cada categoría ("10 modelos disponibles")
+               y la etiqueta "Nuevo" de las fotos recién llegadas.
+             CÓMO: para el conteo, cambia solo el número dentro de
+               <p class="cat-categoria-cantidad">. Para quitar el cartelito "Nuevo" de una foto,
+               borra la línea completa <span class="cat-nuevo">Nuevo</span> de esa foto.
+             LÍMITE: el conteo debe coincidir con las fotos que hay de verdad en el carrusel;
+               si no, el contador "07 / 21" que aparece abajo no cuadrará con el texto.
+             ⚠ SE REPITE EN: agregar o quitar FOTOS no se hace aquí — requiere crear el archivo
+               .webp en img/, insertar su bloque .carousel-slide y renumerar los siguientes,
+               además de actualizar llms.txt y README.md. Eso lo hace JX Enterprise.
+             NO TOCAR: class, div, span, las rutas de las imágenes, ni nada fuera de esta zona.
+        -->
 
         <div class="cat-categoria reveal" id="cat-buzos" data-categoria="Buzos">
           <div class="cat-categoria-cabecera">
@@ -710,20 +785,7 @@
           </div>
         </div>
 
-        <div class="cat-categoria cat-categoria-pronto reveal" id="cat-conjuntos" data-categoria="Conjuntos">
-          <div class="cat-categoria-cabecera">
-            <div class="cat-icono" aria-hidden="true">
-              <img src="img/logos/favicon.png" alt="" width="58" height="58" loading="lazy" decoding="async">
-            </div>
-            <div class="cat-categoria-titulo">
-              <h3 class="cat-categoria-nombre">Conjuntos</h3>
-              <p class="cat-categoria-cantidad"><mark class="pendiente">Próximamente</mark></p>
-            </div>
-            <a href="https://wa.me/573008207862?text=Hola%2C%20quiero%20que%20me%20avisen%20cuando%20lleguen%20los%20conjuntos%20a%20PRESENCIA"
-               class="cat-cta" target="_blank" rel="noopener">Avisarme por WhatsApp →</a>
-          </div>
-          <p class="cat-categoria-nota">Muy pronto subimos las fotos de los conjuntos. Escríbenos y te avisamos apenas estén listos.</p>
-        </div>
+        <!-- ▲▲▲ FIN ZONA EDITABLE · PRODUCTOS ▲▲▲ -->
 
         <p class="nota-confirmar reveal">
           📌 Escríbenos por WhatsApp con el modelo que te gustó y te contamos precio, talla y disponibilidad.
@@ -892,6 +954,117 @@
       </div>
     </section>
 
+    <!-- ============ PREGUNTAS FRECUENTES ============
+         Acordeón nativo con <details>/<summary>: se abre y se cierra sin JavaScript,
+         funciona con teclado (Enter o Espacio) y lo leen bien los lectores de pantalla.
+         ⚠ El texto de cada pregunta y respuesta es IDÉNTICO al del FAQPage del JSON-LD
+         de la cabecera: Google exige que los datos estructurados coincidan con lo que
+         ve el visitante. Si cambias una respuesta aquí, cámbiala también allá.
+         Todas las respuestas salen de datos confirmados por el cliente el 2026-09-13
+         (domicilios, medios de pago, cambios, garantía); ninguna es inventada, y deben
+         coincidir con lo que dice devoluciones.html. -->
+    <section class="faq-seccion" id="preguntas" aria-labelledby="faq-titulo">
+      <div class="contenedor">
+        <header class="seccion-cabecera reveal">
+          <p class="script-oro">Resolvemos tus dudas</p>
+          <h2 class="titulo-seccion" id="faq-titulo">Preguntas frecuentes</h2>
+        </header>
+
+        <div class="faq-lista reveal">
+          <details class="faq-item">
+            <summary>¿Hacen domicilios?</summary>
+            <div class="faq-respuesta">
+              <p>Sí. Dentro de Cartagena el domicilio es gratis. También llevamos pedidos a municipios cercanos; en ese caso el domicilio tiene un costo que depende de la distancia y te lo confirmamos por WhatsApp antes de despachar. No hacemos envíos a otras ciudades del país. La hora de entrega la coordinamos contigo por WhatsApp.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Cómo puedo pagar?</summary>
+            <div class="faq-respuesta">
+              <p>Aceptamos efectivo, Nequi, Daviplata y transferencia bancaria. En los domicilios pagas en el momento de recibir tu pedido, nunca por adelantado.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Por qué no aparecen los precios ni las tallas en la página?</summary>
+            <div class="faq-respuesta">
+              <p>Porque preferimos atenderte de forma personal y la disponibilidad cambia rápido. Escríbenos por WhatsApp al <a href="https://wa.me/573008207862" target="_blank" rel="noopener">+57 300 820 7862</a> con la foto de la prenda que te gustó y te confirmamos precio, talla y disponibilidad al momento.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Puedo cambiar una prenda si no me queda o no me gustó?</summary>
+            <div class="faq-respuesta">
+              <p>Sí. Tienes 15 días calendario desde que recibes la prenda para cambiarla por otra o pedir la devolución de tu dinero. La prenda debe estar sin usar, sin lavar y con sus etiquetas, y debes mostrar la factura, el recibo o el chat de WhatsApp de tu compra. Si pides el dinero, te lo devolvemos por el mismo medio con que pagaste en máximo 5 días hábiles.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Dónde queda la tienda y en qué horario atienden?</summary>
+            <div class="faq-respuesta">
+              <p>Estamos en Mz S Lote 11, Cl 10B, barrio Nuevo Campestre, Cartagena de Indias. Atendemos todos los días de 8:00 a.m. a 7:00 p.m.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Las prendas tienen garantía?</summary>
+            <div class="faq-respuesta">
+              <p>Sí. Todas nuestras prendas tienen garantía de un año por defectos de fabricación, como costuras que se abren o cremalleras y apliques defectuosos. No cubre el desgaste normal por uso ni los daños por lavado incorrecto. Escríbenos por WhatsApp con fotos del defecto y te indicamos cómo proceder.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MAPA DE UBICACIÓN ============
+         Va al final, justo antes del footer, porque es información de cierre:
+         quien llega hasta acá ya vio el catálogo y quiere saber dónde queda.
+
+         El <iframe> NO está escrito aquí a propósito: el mapa de Google instala
+         cookies de terceros, y en Colombia (Res. 32.126 de 2022 de la SIC) el
+         consentimiento tiene que ser previo y expreso. Por eso la URL viaja en
+         data-mapa-src y js/cookies.js crea el iframe SOLO cuando la persona
+         acepta el banner o toca "Ver mapa". Si nunca acepta, Google nunca
+         recibe su IP.
+
+         ⚠ Los datos de dirección y horario de aquí deben coincidir letra por
+         letra con el JSON-LD de la cabecera, las geo tags y la sección #ubicacion.
+         Si cambia uno, cambian todos (coherencia NAP para el SEO local). -->
+    <section class="mapa-seccion" id="mapa" aria-labelledby="mapa-titulo">
+      <div class="contenedor">
+        <header class="seccion-cabecera reveal">
+          <p class="script-oro">Cómo llegar</p>
+          <h2 class="titulo-seccion" id="mapa-titulo">Encuéntranos en Cartagena</h2>
+        </header>
+
+        <div class="mapa-grid reveal">
+          <!-- Columna de datos -->
+          <div class="mapa-datos">
+            <h3>PRESENCIA · Tienda de Ropa</h3>
+            <p class="mapa-direccion">
+              Mz S Lote 11, Cl 10B<br>
+              Barrio Nuevo Campestre<br>
+              Cartagena de Indias, Bolívar
+            </p>
+            <p class="mapa-horario"><strong>Horario:</strong> todos los días, de 8:00 a.m. a 7:00 p.m.</p>
+            <a class="btn btn-oro mapa-btn"
+               href="https://www.google.com/maps/dir/?api=1&amp;destination=Mz+S+Lote+11%2C+Cl+10B%2C+Barrio+Nuevo+Campestre%2C+Cartagena+de+Indias%2C+Bol%C3%ADvar"
+               target="_blank" rel="noopener">Cómo llegar →</a>
+          </div>
+
+          <!-- Columna del mapa. aspect-ratio en CSS para que no haya salto de
+               layout (CLS) entre el placeholder y el iframe ya cargado. -->
+          <div class="mapa-contenedor" id="mapaContenedor"
+               data-mapa-src="https://www.google.com/maps?q=Mz+S+Lote+11,+Cl+10B,+Barrio+Nuevo+Campestre,+Cartagena+de+Indias,+Bol%C3%ADvar,+Colombia&amp;output=embed">
+            <div class="mapa-placeholder" id="mapaPlaceholder">
+              <p>El mapa lo carga Google y, al abrirlo, Google puede instalar cookies en tu navegador. Solo se carga si tú lo pides.</p>
+              <button type="button" class="btn btn-oro" id="btnVerMapa">Ver mapa</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- ============ FOOTER ============ -->
@@ -945,9 +1118,23 @@
       </div>
     </div>
 
-    <div class="footer-bajo">
+    <!-- Enlaces legales. Van en el footer, en letra pequeña, como manda el
+         estándar: no compiten con la navegación principal pero están siempre
+         accesibles desde cualquier punto del sitio.
+         "Configuración de cookies" reabre el banner (js/cookies.js) para que
+         cualquiera pueda cambiar su decisión — la norma exige que revocar el
+         consentimiento sea tan fácil como darlo. -->
+    <nav class="footer-legal" aria-label="Enlaces legales">
+      <a href="privacidad.html">Política de privacidad</a>
+      <a href="cookies.html">Política de cookies</a>
+      <a href="terminos.html">Términos y condiciones</a>
+      <a href="devoluciones.html">Cambios y devoluciones</a>
+      <button type="button" class="footer-legal-btn" id="cookiesConfig">Configuración de cookies</button>
+    </nav>
+
+    <div class="footer-bajo footer-bajo-con-wa">
       <p>© <span id="anio">2026</span> PRESENCIA · Tienda de Ropa — Cartagena, Colombia</p>
-      <p class="credito">Diseño y desarrollo: <strong>JX Company</strong></p>
+      <p class="credito">Diseño y desarrollo: <strong>JX Enterprise</strong></p>
     </div>
   </footer>
 
@@ -956,6 +1143,29 @@
      class="wa-flotante" target="_blank" rel="noopener" aria-label="Chatear por WhatsApp con Presencia">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
   </a>
+
+  <!-- ============ BANNER DE COOKIES ============
+       Empieza oculto (hidden) y js/cookies.js decide si mostrarlo según lo que
+       la persona haya elegido antes (localStorage presencia_cookies_consent_v1).
+       Los dos botones tienen el MISMO tamaño y jerarquía visual a propósito:
+       la Resolución 32.126 de 2022 de la SIC exige que rechazar sea tan fácil
+       como aceptar, así que "Rechazar" no se esconde ni se disfraza de enlace. -->
+  <div class="cookies-banner" id="cookiesBanner" role="dialog" aria-live="polite"
+       aria-labelledby="cookiesTitulo" hidden>
+    <div class="cookies-caja">
+      <p class="cookies-texto">
+        <strong id="cookiesTitulo">Cookies en este sitio</strong>
+        Este sitio no usa cookies de publicidad ni de seguimiento. Solo las necesitamos si
+        decides ver el mapa de Google, que instala cookies propias de Google.
+        Puedes rechazarlas y seguir usando la página con normalidad.
+        <a href="cookies.html">Leer la política de cookies</a>
+      </p>
+      <div class="cookies-botones">
+        <button type="button" class="cookies-btn cookies-btn-rechazar" id="cookiesRechazar">Rechazar</button>
+        <button type="button" class="cookies-btn cookies-btn-aceptar" id="cookiesAceptar">Aceptar</button>
+      </div>
+    </div>
+  </div>
 
 </body>
 </html>

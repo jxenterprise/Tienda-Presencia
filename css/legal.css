@@ -1,0 +1,820 @@
+/* ============================================================
+   PRESENCIA · Tienda de Ropa — Cartagena, Colombia
+   Diseño y desarrollo: JX Enterprise
+
+   legal.css — Estilos de todo lo agregado en la actualización 2026-09:
+   · Páginas legales: privacidad.html · cookies.html · terminos.html · devoluciones.html
+   · 404.html
+   · En index.html: preguntas frecuentes, mapa, enlaces legales del footer y banner
+     de cookies (el banner y los enlaces legales también van en las demás páginas).
+
+   IMPORTANTE: este archivo se carga SIEMPRE DESPUÉS de styles.css, nunca solo.
+   Reutiliza las variables del :root de styles.css (paleta dorada, tipografías,
+   radios, sombras) — aquí NO se redefine ni un color ni una fuente. Si algún día
+   cambia la paleta, se cambia en styles.css y estas páginas la heredan solas.
+
+   Tampoco se duplican componentes que ya existen: .contenedor, .btn, .btn-oro,
+   .header, .footer, .pendiente y .skip-link vienen de styles.css tal cual.
+   Aquí solo va lo propio de un documento de texto largo (tipografía de lectura,
+   listas, tablas) y del banner de cookies.
+   ============================================================ */
+
+/* ---------- Estructura de página legal ----------
+   Compensa el header fijo (position:fixed, altura --header-h) igual que hace el
+   index, porque si no el primer título queda tapado debajo del header. */
+.legal-main {
+  padding-top: calc(var(--header-h) + clamp(2rem, 6vw, 3.5rem));
+  padding-bottom: clamp(3rem, 8vw, 5rem);
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(212, 160, 23, .08), transparent 60%),
+    var(--negro);
+}
+
+/* Ancho de lectura cómodo: ~72 caracteres por línea es el rango recomendado para
+   leer texto largo sin fatiga. No usa .contenedor (1180px) porque a ese ancho las
+   líneas quedan demasiado largas para un documento legal. */
+.legal-caja {
+  width: min(100% - 2rem, 760px);
+  margin-inline: auto;
+}
+
+/* ---------- Cabecera del documento ---------- */
+.legal-cabecera {
+  text-align: center;
+  margin-bottom: clamp(2rem, 5vw, 3rem);
+  padding-bottom: clamp(1.4rem, 4vw, 2rem);
+  border-bottom: 1px solid rgba(212, 160, 23, .22);
+}
+
+.legal-titulo {
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 5.5vw, 2.3rem);
+  line-height: 1.2;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--blanco);
+}
+
+.legal-titulo::after {
+  content: "";
+  display: block;
+  width: 84px;
+  height: 3px;
+  margin: .9rem auto 0;
+  border-radius: 3px;
+  background: var(--grad-oro);
+}
+
+/* Bajada explicativa: qué es este documento, en una línea y en lenguaje simple. */
+.legal-intro {
+  margin-top: 1.1rem;
+  color: var(--gris-texto);
+  font-size: .98rem;
+}
+
+/* ---------- Cuerpo del documento ---------- */
+/* Los h2 llevan numeración automática (1., 2., 3.) con contadores CSS en vez de
+   escribir los números a mano: si algún día se agrega o se quita una sección, la
+   numeración se recalcula sola y no queda desfasada. */
+.legal-cuerpo {
+  counter-reset: seccion-legal;
+}
+
+.legal-cuerpo h2 {
+  counter-increment: seccion-legal;
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+  font-size: clamp(1.12rem, 3.5vw, 1.35rem);
+  line-height: 1.35;
+  letter-spacing: .03em;
+  color: var(--dorado-claro);
+  margin-top: clamp(2.2rem, 6vw, 3rem);
+  margin-bottom: .9rem;
+}
+
+.legal-cuerpo h2::before {
+  content: counter(seccion-legal) ". ";
+  color: var(--dorado);
+}
+
+.legal-cuerpo h3 {
+  font-family: var(--fuente-cuerpo);
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--crema);
+  margin-top: 1.6rem;
+  margin-bottom: .5rem;
+}
+
+.legal-cuerpo p,
+.legal-cuerpo li {
+  color: var(--gris-texto);
+  font-size: .98rem;
+  line-height: 1.75;
+}
+
+.legal-cuerpo p { margin-bottom: 1rem; }
+
+.legal-cuerpo strong { color: var(--crema); }
+
+/* Listas con viñeta dorada dibujada con ::before, porque el reset global de
+   styles.css quita list-style a todos los <ul> del sitio. */
+.legal-cuerpo ul,
+.legal-cuerpo ol {
+  margin: 0 0 1.2rem;
+  padding-left: 1.4rem;
+}
+
+.legal-cuerpo ul li {
+  position: relative;
+  margin-bottom: .55rem;
+  padding-left: .3rem;
+}
+
+.legal-cuerpo ul li::before {
+  content: "";
+  position: absolute;
+  left: -1rem;
+  top: .62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dorado);
+}
+
+.legal-cuerpo ol {
+  list-style: decimal;
+  padding-left: 1.6rem;
+}
+
+.legal-cuerpo ol li { margin-bottom: .55rem; }
+
+.legal-cuerpo a {
+  color: var(--dorado-claro);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  word-break: break-word; /* evita que un correo o URL larga desborde en móvil */
+}
+
+/* ---------- Bloque destacado (avisos importantes) ----------
+   Mismo patrón visual que .nota-confirmar del catálogo: borde dorado punteado
+   sobre fondo negro, para que se lea como "esto es un aviso, no texto corrido". */
+.legal-aviso {
+  margin: 1.6rem 0;
+  padding: 1.1rem 1.3rem;
+  background: rgba(13, 11, 8, .88);
+  border: 1.5px dashed rgba(212, 160, 23, .55);
+  border-radius: var(--radio);
+}
+
+.legal-aviso p:last-child { margin-bottom: 0; }
+
+/* Variante en tarjeta sólida (sin borde punteado), para datos de contacto. */
+.legal-tarjeta {
+  margin: 1.6rem 0;
+  padding: 1.3rem 1.4rem;
+  background: var(--carbon);
+  border: 1.5px solid rgba(212, 160, 23, .3);
+  border-radius: var(--radio);
+}
+
+.legal-tarjeta p:last-child { margin-bottom: 0; }
+
+/* ---------- Tablas (cookies, privacidad y devoluciones) ----------
+   Desde 601px: tabla normal, envuelta en .legal-tabla-wrap con overflow-x:auto
+   como red de seguridad (nunca scroll horizontal de TODA la página).
+   Hasta 600px: cada fila se convierte en una tarjeta apilada (ver el bloque
+   @media más abajo). Con scroll horizontal, en un celular la columna de la
+   derecha quedaba cortada a la mitad ("¿HAY RETRACT…") y parecía un error. */
+.legal-tabla-wrap {
+  margin: 1.4rem 0;
+  overflow-x: auto;
+  border: 1.5px solid rgba(212, 160, 23, .3);
+  border-radius: var(--radio);
+  -webkit-overflow-scrolling: touch;
+}
+
+.legal-tabla {
+  width: 100%;
+  min-width: 560px; /* por debajo de esto la tabla se comprime ilegible: mejor scroll */
+  border-collapse: collapse;
+  font-size: .9rem;
+}
+
+.legal-tabla th,
+.legal-tabla td {
+  padding: .8rem .95rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(212, 160, 23, .15);
+}
+
+.legal-tabla th {
+  background: rgba(212, 160, 23, .1);
+  color: var(--dorado-claro);
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+  font-size: .82rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.legal-tabla td { color: var(--gris-texto); }
+
+.legal-tabla tr:last-child th,
+.legal-tabla tr:last-child td { border-bottom: 0; }
+
+/* Nombres técnicos largos (presencia_cookies_consent_v1_fecha): en el HTML llevan
+   <wbr> después de cada guion bajo, así se parten solo por ahí. NO usar
+   overflow-wrap:anywhere en escritorio: dentro de una tabla eso deja la columna
+   angostísima y el nombre se partía letra por letra ("presenci / a_cookie…"). */
+
+/* La tabla de cookies tiene 6 columnas y no cabe cómoda en la columna de lectura
+   de 760px. En ≥1100px se sale de esa columna hacia los lados (centrada) hasta
+   1040px. El 100vw lleva 3rem de margen para que la barra de scroll de Windows
+   (~17px) nunca provoque scroll horizontal. */
+@media (min-width: 1100px) {
+  .legal-tabla-wrap-ancha {
+    position: relative;
+    left: 50%;
+    width: min(100vw - 3rem, 1040px);
+    transform: translateX(-50%);
+  }
+}
+
+/* Móvil: tabla → tarjetas. Cada <td> lleva data-label="<encabezado de su
+   columna>" en el HTML, y aquí se muestra encima del dato con ::before. El
+   <thead> se oculta solo visualmente (sigue ahí para lectores de pantalla).
+   SI SE AGREGA UNA FILA O COLUMNA NUEVA: ponerle su data-label a cada <td>,
+   si no, en celular ese dato aparece sin su título. */
+@media (max-width: 600px) {
+  .legal-tabla-wrap { overflow: visible; border: 0; border-radius: 0; }
+
+  .legal-tabla { min-width: 0; }
+
+  .legal-tabla code { overflow-wrap: anywhere; } /* red de seguridad en 320px */
+
+  .legal-tabla thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .legal-tabla,
+  .legal-tabla tbody,
+  .legal-tabla tr,
+  .legal-tabla td { display: block; width: 100%; }
+
+  .legal-tabla tr {
+    margin-bottom: .8rem;
+    background: var(--carbon);
+    border: 1.5px solid rgba(212, 160, 23, .3);
+    border-radius: var(--radio);
+    overflow: hidden;
+  }
+
+  .legal-tabla tr:last-child { margin-bottom: 0; }
+
+  .legal-tabla td,
+  .legal-tabla tr:last-child td {
+    padding: .75rem 1rem;
+    border-bottom: 1px solid rgba(212, 160, 23, .15);
+  }
+
+  .legal-tabla tr td:last-child { border-bottom: 0; }
+
+  /* La primera celda hace de título de la tarjeta. */
+  .legal-tabla td:first-child {
+    background: rgba(212, 160, 23, .1);
+    color: var(--crema);
+    font-weight: 600;
+  }
+
+  .legal-tabla td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: .2rem;
+    font-family: var(--fuente-titulo);
+    font-weight: 700;
+    font-size: .72rem;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--dorado-claro);
+  }
+}
+
+/* ---------- Pie del documento ---------- */
+.legal-pie {
+  margin-top: clamp(2.5rem, 7vw, 3.5rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(212, 160, 23, .22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  text-align: center;
+}
+
+.legal-fecha {
+  color: var(--gris-texto);
+  font-size: .88rem;
+}
+
+/* Navegación entre las propias páginas legales, para no obligar a volver al
+   inicio y bajar al footer cada vez. */
+.legal-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem 1.2rem;
+  font-size: .88rem;
+}
+
+.legal-nav a { color: var(--gris-texto); text-decoration: none; }
+
+.legal-nav a[aria-current="page"] {
+  color: var(--dorado-claro);
+  font-weight: 700;
+}
+
+/* ============================================================
+   PÁGINA 404
+   ============================================================ */
+.error-404 {
+  min-height: calc(100dvh - var(--header-h));
+  display: grid;
+  place-items: center;
+  padding: calc(var(--header-h) + 2rem) 1rem clamp(3rem, 8vw, 5rem);
+  padding-bottom: calc(clamp(3rem, 8vw, 5rem) + env(safe-area-inset-bottom));
+  text-align: center;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 20%, rgba(212, 160, 23, .1), transparent 60%),
+    var(--negro);
+}
+
+.error-404-caja { width: min(100% - 2rem, 560px); }
+
+/* El "404" grande en Cinzel con el degradado dorado recortado sobre el texto
+   (background-clip:text). El color de respaldo va antes por si el navegador no
+   soporta el recorte: así nunca queda texto invisible. */
+.error-404-numero {
+  font-family: var(--fuente-titulo);
+  font-weight: 900;
+  font-size: clamp(4.5rem, 22vw, 9rem);
+  line-height: 1;
+  letter-spacing: .04em;
+  color: var(--dorado);
+  background: var(--grad-oro);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.error-404-titulo {
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+  font-size: clamp(1.3rem, 5vw, 1.9rem);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--blanco);
+  margin-top: .6rem;
+}
+
+.error-404-texto {
+  margin-top: 1rem;
+  color: var(--gris-texto);
+  font-size: 1rem;
+}
+
+.error-404-botones {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .9rem;
+  margin-top: 2rem;
+}
+
+/* Enlaces rápidos a las categorías del catálogo: si alguien llegó a una URL
+   muerta, lo más útil es ofrecerle directo lo que vende la tienda. */
+.error-404-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem;
+  margin-top: 2rem;
+}
+
+.error-404-enlaces a {
+  padding: .45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 160, 23, .4);
+  background: rgba(13, 11, 8, .6);
+  color: var(--dorado-claro);
+  font-size: .85rem;
+  transition: background-color var(--transicion), border-color var(--transicion);
+}
+
+/* ---------- Enlaces legales del footer ----------
+   Fila de enlaces pequeños encima de la barra de copyright. Se envuelven solos
+   en móvil (flex-wrap) y cada uno mantiene 44px de alto táctil mínimo. */
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .2rem 1.4rem;
+  padding: 0 1rem 1.2rem;
+  border-top: 1px solid rgba(212, 160, 23, .12);
+  padding-top: 1.2rem;
+}
+
+/* "Configuración de cookies" es un <button> (no un <a href="#">): no lleva a
+   ninguna parte, abre el banner. Se le quita el aspecto de botón nativo para
+   que se vea exactamente igual que los enlaces de al lado. */
+.footer-legal a,
+.footer-legal-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--gris-texto);
+  font-size: .82rem;
+  transition: color var(--transicion);
+}
+
+.footer-legal-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--fuente-cuerpo);
+  cursor: pointer;
+}
+
+.footer-legal a[aria-current="page"] { color: var(--dorado-claro); }
+
+@media (hover: hover) {
+  .footer-legal a:hover,
+  .footer-legal-btn:hover { color: var(--dorado-claro); }
+}
+
+/* ============================================================
+   BANNER DE COOKIES
+   Lo controla js/cookies.js. Va en index.html, las 4 páginas legales y la 404.
+   ============================================================ */
+
+/* position:fixed abajo. z-index 150: por encima del header (60), del menú (70) y
+   del botón flotante de WhatsApp (50), pero por debajo del lightbox (200) para no
+   taparlo si alguien abre una foto con el banner aún visible. */
+.cookies-banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 150;
+  padding: 1.1rem clamp(1rem, 4vw, 2rem);
+  padding-bottom: calc(1.1rem + env(safe-area-inset-bottom));
+  padding-left: calc(clamp(1rem, 4vw, 2rem) + env(safe-area-inset-left));
+  padding-right: calc(clamp(1rem, 4vw, 2rem) + env(safe-area-inset-right));
+  background: rgba(13, 11, 8, .97);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-top: 2px solid;
+  border-image: var(--grad-oro) 1;
+  box-shadow: 0 -12px 34px rgba(0, 0, 0, .5);
+}
+
+.cookies-banner[hidden] { display: none; }
+
+/* Mientras el banner está abierto, el botón flotante de WhatsApp (abajo a la
+   derecha, z-index 70) quedaría tapado. js/cookies.js pone la clase
+   .con-banner-cookies en el <body> y MIDE el alto real del banner en la variable
+   --alto-banner-cookies (que ya incluye la safe-area del iPhone, porque va dentro
+   del padding del banner). No se usa un valor fijo: la prueba en navegador real
+   mostró que el alto del banner cambia mucho según el ancho de pantalla, y con
+   valores aproximados el botón quedaba tapado en casi todos los anchos. */
+body.con-banner-cookies .wa-flotante {
+  bottom: calc(var(--alto-banner-cookies, 0px) + .9rem);
+}
+
+/* Animación de entrada discreta (sube desde abajo). Se anula por completo con
+   prefers-reduced-motion más abajo. */
+@media (prefers-reduced-motion: no-preference) {
+  .cookies-banner { animation: cookiesEntra .35s ease; }
+
+  @keyframes cookiesEntra {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+}
+
+.cookies-caja {
+  width: min(100%, 1180px);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cookies-texto {
+  color: var(--gris-texto);
+  font-size: .9rem;
+  line-height: 1.6;
+}
+
+.cookies-texto strong {
+  display: block;
+  margin-bottom: .25rem;
+  font-family: var(--fuente-titulo);
+  font-size: .98rem;
+  letter-spacing: .03em;
+  color: var(--dorado-claro);
+}
+
+.cookies-texto a {
+  color: var(--dorado-claro);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Los dos botones con EXACTAMENTE el mismo tamaño y jerarquía visual: la norma
+   colombiana (Res. 32.126 de 2022 SIC) exige que rechazar sea tan fácil como
+   aceptar, así que "Rechazar" no se esconde ni se hace más pequeño ni se disfraza
+   de enlace secundario. Solo cambia el relleno (dorado vs. borde dorado). */
+.cookies-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem;
+}
+
+.cookies-btn {
+  flex: 1 1 140px;
+  min-height: 48px; /* touch target */
+  padding: .7rem 1.3rem;
+  border: 1.5px solid var(--dorado);
+  border-radius: 999px;
+  font-family: var(--fuente-cuerpo);
+  font-weight: 700;
+  font-size: .92rem;
+  letter-spacing: .02em;
+  cursor: pointer;
+  transition: transform var(--transicion), box-shadow var(--transicion), background-color var(--transicion);
+}
+
+.cookies-btn-aceptar {
+  background: var(--grad-oro-btn);
+  color: var(--negro);
+}
+
+.cookies-btn-rechazar {
+  background: transparent;
+  color: var(--dorado-claro);
+}
+
+/* ============================================================
+   PREGUNTAS FRECUENTES (index.html, antes del mapa)
+   Acordeón con <details>/<summary> nativos: sin JavaScript.
+   ============================================================ */
+.faq-seccion {
+  padding: clamp(3rem, 8vw, 5rem) 0;
+  background: var(--negro);
+}
+
+.faq-lista {
+  width: min(100%, 820px);
+  margin-inline: auto;
+  display: grid;
+  gap: .8rem;
+}
+
+.faq-item {
+  background: var(--carbon);
+  border: 1.5px solid rgba(212, 160, 23, .3);
+  border-radius: var(--radio);
+  transition: border-color var(--transicion);
+}
+
+.faq-item[open] { border-color: rgba(212, 160, 23, .6); }
+
+/* El summary se deja como bloque (no flex): Safari tuvo por años problemas con
+   display:flex en <summary>. La flecha va con position:absolute para no depender
+   de eso. min-height 56px = área táctil cómoda. */
+.faq-item summary {
+  position: relative;
+  display: block;
+  min-height: 56px;
+  padding: 1rem 3.2rem 1rem 1.2rem;
+  list-style: none;
+  cursor: pointer;
+  border-radius: var(--radio);
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+  font-size: clamp(.95rem, 2.6vw, 1.05rem);
+  line-height: 1.45;
+  letter-spacing: .02em;
+  color: var(--crema);
+  transition: color var(--transicion);
+}
+
+/* Quita el triángulo nativo (Chrome/Safari usan el pseudo-elemento, Firefox
+   el list-style de arriba) para poner una flecha dorada propia. */
+.faq-item summary::-webkit-details-marker { display: none; }
+
+.faq-item summary::after {
+  content: "";
+  position: absolute;
+  right: 1.3rem;
+  top: calc(50% - 7px);
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid var(--dorado-claro);
+  border-bottom: 2px solid var(--dorado-claro);
+  transform: rotate(45deg);
+  transition: transform var(--transicion);
+}
+
+.faq-item[open] summary { color: var(--dorado-claro); }
+.faq-item[open] summary::after { top: calc(50% - 2px); transform: rotate(-135deg); }
+
+.faq-item summary:focus-visible { outline-offset: -3px; }
+
+.faq-respuesta { padding: 0 1.2rem 1.15rem; }
+
+.faq-respuesta p {
+  color: var(--gris-texto);
+  font-size: .96rem;
+  line-height: 1.7;
+}
+
+.faq-respuesta a {
+  color: var(--dorado-claro);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .faq-item summary:hover { color: var(--dorado-claro); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-item summary::after { transition: none; }
+}
+
+/* ============================================================
+   SECCIÓN DEL MAPA (index.html, justo antes del footer)
+   ============================================================ */
+.mapa-seccion {
+  padding: clamp(3rem, 8vw, 5rem) 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 15% 0%, rgba(212, 160, 23, .07), transparent 60%),
+    var(--negro-2);
+}
+
+/* Móvil: una columna (datos arriba, mapa abajo). En ≥900px pasa a dos columnas
+   con el mapa más ancho que la ficha de datos. */
+.mapa-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* minmax(0,…) evita que un hijo ensanche la columna */
+  gap: 1.6rem;
+  align-items: start;
+}
+
+.mapa-datos {
+  padding: 1.5rem 1.4rem;
+  background: var(--carbon);
+  border: 1.5px solid rgba(212, 160, 23, .3);
+  border-radius: var(--radio);
+}
+
+.mapa-datos h3 {
+  font-family: var(--fuente-titulo);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--dorado-claro);
+  margin-bottom: .8rem;
+}
+
+.mapa-direccion {
+  color: var(--crema);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.mapa-horario {
+  margin-top: .9rem;
+  color: var(--gris-texto);
+  font-size: .95rem;
+}
+
+.mapa-horario strong { color: var(--crema); }
+
+.mapa-btn { margin-top: 1.3rem; width: 100%; }
+
+/* aspect-ratio fijo: reserva el alto desde el primer pintado, así el
+   placeholder y el iframe ocupan exactamente lo mismo y no hay salto de
+   contenido (CLS) al cargar el mapa. */
+.mapa-contenedor {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  /* En celulares muy angostos (320px) el 4:3 deja ~216px de alto y el texto +
+     el botón del placeholder no caben (overflow:hidden los cortaría). El
+     min-height gana sobre el aspect-ratio solo cuando hace falta.
+     width:100% + min-width:0 son OBLIGATORIOS junto al min-height: sin ellos,
+     aspect-ratio "transfiere" el min-height al ancho (300 × 4/3 = 400px) y el mapa
+     se desbordaba en pantallas de 320–414px (encontrado en la prueba real). */
+  width: 100%;
+  min-width: 0;
+  min-height: 300px;
+  border-radius: var(--radio);
+  overflow: hidden;
+  border: 1.5px solid rgba(212, 160, 23, .3);
+}
+
+.mapa-contenedor iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.mapa-contenedor .mapa-placeholder {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+}
+
+@media (min-width: 900px) {
+  .mapa-grid { grid-template-columns: minmax(260px, 1fr) minmax(0, 1.8fr); gap: 2rem; }
+  .mapa-contenedor { aspect-ratio: 16 / 10; }
+  .mapa-btn { width: auto; }
+}
+
+/* ---------- Placeholder del mapa ----------
+   El iframe de Google Maps instala cookies de Google, así que NO se carga hasta
+   que la persona da su consentimiento. Hasta entonces se muestra esta tarjeta con
+   el botón "Ver mapa": tocarlo es consentimiento expreso para ese elemento.
+   La estructura la maneja js/cookies.js (función activarMapa). */
+.mapa-placeholder {
+  display: grid;
+  place-items: center;
+  gap: 1rem;
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+  text-align: center;
+  background:
+    linear-gradient(rgba(13, 11, 8, .85), rgba(13, 11, 8, .85)),
+    var(--carbon);
+  border: 1.5px dashed rgba(212, 160, 23, .5);
+  border-radius: var(--radio);
+}
+
+.mapa-placeholder p {
+  color: var(--gris-texto);
+  font-size: .92rem;
+  max-width: 42ch;
+}
+
+/* ---------- Responsive ---------- */
+@media (min-width: 768px) {
+  /* En pantallas anchas el banner pasa a una sola fila: texto a la izquierda,
+     botones a la derecha, sin que los botones se estiren de lado a lado. */
+  .cookies-caja {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .cookies-botones { flex: 0 0 auto; flex-wrap: nowrap; }
+  .cookies-btn { flex: 0 0 auto; min-width: 150px; }
+
+  .error-404-botones { flex-direction: row; justify-content: center; }
+}
+
+@media (max-width: 380px) {
+  /* Pantallas muy angostas: los dos botones del banner siguen lado a lado, cada
+     uno con la mitad exacta del ancho (mismo peso visual). OJO: no ponerlos en
+     columna con flex-direction:column — el flex-basis de 140px pasa a aplicarse
+     al ALTO y cada botón terminaba midiendo 140px (bug encontrado en la prueba
+     en navegador real, el banner ocupaba media pantalla). */
+  .cookies-btn { flex: 1 1 0; min-width: 0; padding-inline: .8rem; }
+  .legal-cuerpo h2 { font-size: 1.08rem; }
+}
+
+/* Hovers solo en dispositivos con puntero real (nunca en táctil, donde el hover
+   se queda "pegado" tras un toque). */
+@media (hover: hover) {
+  .cookies-btn:hover { transform: translateY(-2px); }
+  .cookies-btn-aceptar:hover { box-shadow: 0 10px 24px rgba(212, 160, 23, .35); }
+  .cookies-btn-rechazar:hover { background: rgba(212, 160, 23, .12); }
+  .legal-nav a:hover { color: var(--dorado-claro); }
+  .error-404-enlaces a:hover { background: rgba(212, 160, 23, .18); border-color: var(--dorado); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cookies-banner { animation: none; }
+  .cookies-btn:hover { transform: none; }
+  .skip-link { transition: none; }
+}

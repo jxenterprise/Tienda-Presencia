@@ -1,6 +1,6 @@
 /* ============================================================
    PRESENCIA · Tienda de Ropa — Cartagena, Colombia
-   Diseño y desarrollo: JX Company
+   Diseño y desarrollo: JX Enterprise
    Paleta extraída del logo oficial (dorado / negro / crema / piedra)
    Mobile-first · Vanilla CSS · Sin frameworks
    ============================================================ */
@@ -121,7 +121,7 @@ body.scroll-bloqueado {
   color: var(--gris-texto);
 }
 
-/* Marcador de datos pendientes (workflow JX Company) */
+/* Marcador de datos pendientes (workflow JX Enterprise) */
 .pendiente {
   display: inline-block;
   background: var(--grad-oro-btn);
@@ -167,6 +167,34 @@ body.scroll-bloqueado {
   background: var(--negro);
   color: var(--dorado-claro);
   box-shadow: 0 12px 26px rgba(0, 0, 0, .35);
+}
+
+/* ---------- Salto de accesibilidad (skip link) ----------
+   Primer elemento enfocable del <body>. Se mantiene fuera de la pantalla hasta
+   que alguien lo enfoca con Tab (no se usa display:none porque eso lo sacaría
+   del orden de tabulación y dejaría de cumplir su función). z-index por encima
+   del header fijo (60) y del menú (70) para que nunca quede tapado al enfocarlo. */
+.skip-link {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 200;
+  transform: translate(-50%, -120%);
+  padding: .85rem 1.4rem;
+  border-radius: 0 0 var(--radio) var(--radio);
+  background: var(--grad-oro-btn);
+  color: var(--negro);
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+  font-size: .9rem;
+  letter-spacing: .04em;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .5);
+  transition: transform var(--transicion);
+}
+
+.skip-link:focus-visible {
+  transform: translate(-50%, 0);
+  outline-offset: -3px;
 }
 
 /* ---------- Header / Navegación ---------- */
@@ -1328,6 +1356,17 @@ body.scroll-bloqueado {
 }
 
 .credito strong { color: var(--dorado-claro); letter-spacing: .04em; }
+
+/* Solo en index.html (la única página con botón flotante de WhatsApp): por debajo
+   de 900px, al llegar al fondo de la página el botón (58px + 1.1rem desde abajo)
+   quedaba encima del copyright y del crédito. Este padding extra deja el último
+   renglón del footer por encima del botón. Encontrado en la prueba en navegador
+   real (320–820px). En ≥900px la barra es ancha y no choca. */
+@media (max-width: 899px) {
+  .footer-bajo-con-wa {
+    padding-bottom: calc(1.1rem + 58px + 1rem + env(safe-area-inset-bottom));
+  }
+}
 
 /* ---------- Botón flotante de WhatsApp ---------- */
 .wa-flotante {

@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Solo va la home: es un sitio de una sola página. Las páginas legales
+     (privacidad, cookies, términos, devoluciones) y la 404 están marcadas como
+     noindex a propósito, así que NO deben incluirse aquí. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://presenciamodactg.com/</loc>
-    <lastmod>2026-07-24</lastmod>
+    <lastmod>2026-09-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>

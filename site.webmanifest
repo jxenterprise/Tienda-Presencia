@@ -1,0 +1,26 @@
+{
+  "name": "PRESENCIA · Tienda de Ropa",
+  "short_name": "PRESENCIA",
+  "description": "Tienda de ropa y moda en el barrio Nuevo Campestre, Cartagena. Buzos, camisetas, gorras y pantalonetas con colecciones exclusivas.",
+  "lang": "es-CO",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0d0b08",
+  "background_color": "#0d0b08",
+  "icons": [
+    {
+      "src": "/img/logos/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/logos/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
