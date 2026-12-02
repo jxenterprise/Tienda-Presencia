@@ -61,12 +61,12 @@
        Las 2 fuentes del primer render se precargan para que el texto no "salte". -->
   <link rel="preload" as="font" type="font/woff2" href="css/fuentes/cinzel-500-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="css/fuentes/montserrat-400-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="css/fuentes.css?v=13">
+  <link rel="stylesheet" href="css/fuentes.css?v=16">
 
-  <link rel="stylesheet" href="css/styles.css?v=13">
-  <link rel="stylesheet" href="css/legal.css?v=13">
-  <script src="js/script.js?v=13" defer></script>
-  <script src="js/cookies.js?v=13" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=16">
+  <link rel="stylesheet" href="css/legal.css?v=16">
+  <script src="js/script.js?v=16" defer></script>
+  <script src="js/cookies.js?v=16" defer></script>
 
   <!-- ============ JSON-LD (datos estructurados) ============ -->
   <script type="application/ld+json">
@@ -123,7 +123,7 @@
           {
             "@type": "Question",
             "name": "¿Hacen domicilios?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Sí. Dentro de Cartagena el domicilio es gratis. También llevamos pedidos a municipios cercanos; en ese caso el domicilio tiene un costo que depende de la distancia y te lo confirmamos por WhatsApp antes de despachar. No hacemos envíos a otras ciudades del país. La hora de entrega la coordinamos contigo por WhatsApp." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Sí. Dentro de Cartagena el domicilio es gratis. También llevamos pedidos a municipios cercanos; en ese caso el domicilio tiene un costo que depende de la distancia y te lo confirmamos por WhatsApp antes de despachar. También hacemos envíos a otras ciudades del país: el costo y el tiempo de entrega se acuerdan por WhatsApp según el destino. La hora de entrega la coordinamos contigo por WhatsApp." }
           },
           {
             "@type": "Question",
@@ -253,7 +253,6 @@
             </svg>
             <span>Domicilios <strong>GRATIS</strong> en toda Cartagena</span>
           </p>
-          <span class="hero-envio-tag">Hasta el 31 de octubre</span>
         </div>
       </div>
       <div class="hero-borde-oro" aria-hidden="true"></div>
@@ -1166,7 +1165,7 @@
         <p class="resenas-pendiente reveal">
           <mark class="pendiente">Pendiente</mark>
           Aquí van los testimonios reales de los clientes de la tienda.
-          Envíale a JX Company los mensajes o comentarios que quieras mostrar
+          Envíale a JX Enterprise los mensajes o comentarios que quieras mostrar
           (con el nombre de quien los escribió) y se publican en esta sección.
         </p>
       </div>
@@ -1266,7 +1265,7 @@
           <details class="faq-item">
             <summary>¿Hacen domicilios?</summary>
             <div class="faq-respuesta">
-              <p>Sí. Dentro de Cartagena el domicilio es gratis. También llevamos pedidos a municipios cercanos; en ese caso el domicilio tiene un costo que depende de la distancia y te lo confirmamos por WhatsApp antes de despachar. No hacemos envíos a otras ciudades del país. La hora de entrega la coordinamos contigo por WhatsApp.</p>
+              <p>Sí. Dentro de Cartagena el domicilio es gratis. También llevamos pedidos a municipios cercanos; en ese caso el domicilio tiene un costo que depende de la distancia y te lo confirmamos por WhatsApp antes de despachar. También hacemos envíos a otras ciudades del país: el costo y el tiempo de entrega se acuerdan por WhatsApp según el destino. La hora de entrega la coordinamos contigo por WhatsApp.</p>
             </div>
           </details>
 
@@ -1427,7 +1426,15 @@
 
     <div class="footer-bajo footer-bajo-con-wa">
       <p>© <span id="anio">2026</span> PRESENCIA · Tienda de Ropa — Cartagena, Colombia</p>
-      <p class="credito">Diseño y desarrollo: <strong>JX Enterprise</strong></p>
+      <p class="credito">
+        <!-- Firma de JX Enterprise. El dorado del enlace y del maletín es el sello de
+             JX y NO se adapta a la paleta del sitio; sí se adaptan el tono de
+             "Diseño y desarrollo:" (plateado, porque el pie es oscuro) y el destello
+             del brillo (blanco, por lo mismo). Estilos en css/styles.css. -->
+        <span class="jx-credito-etiqueta">Diseño y desarrollo:</span>
+        <a class="jx-firma" href="https://jx-enterprise.pages.dev/" target="_blank" rel="noopener noreferrer"
+           title="Visita la web de JX Enterprise"><span class="jx-firma-texto">JX Enterprise</span><svg class="jx-firma-maletin" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="jxOroFirma" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8C86A"/><stop offset="1" stop-color="#C9A84C"/></linearGradient></defs><path fill="url(#jxOroFirma)" d="M9.4 3.2h5.2a2.3 2.3 0 0 1 2.3 2.3v2.1h-1.9V5.7a.8.8 0 0 0-.8-.8H9.8a.8.8 0 0 0-.8.8v1.9H7.1V5.5a2.3 2.3 0 0 1 2.3-2.3Z"/><path fill="url(#jxOroFirma)" d="M3.8 8.2h16.4A1.8 1.8 0 0 1 22 10v2.4h-7.4v-.5a1.1 1.1 0 0 0-1.1-1.1h-3a1.1 1.1 0 0 0-1.1 1.1v.5H2V10a1.8 1.8 0 0 1 1.8-1.8Z"/><path fill="url(#jxOroFirma)" d="M2 14h7.4v.3a1.1 1.1 0 0 0 1.1 1.1h3a1.1 1.1 0 0 0 1.1-1.1V14H22v4.4a1.8 1.8 0 0 1-1.8 1.8H3.8A1.8 1.8 0 0 1 2 18.4V14Z"/></svg></a>
+      </p>
     </div>
   </footer>
 

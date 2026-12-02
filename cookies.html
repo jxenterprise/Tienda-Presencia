@@ -19,12 +19,12 @@
   <!-- Tipografías auto-hospedadas -->
   <link rel="preload" as="font" type="font/woff2" href="css/fuentes/cinzel-500-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="css/fuentes/montserrat-400-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="css/fuentes.css?v=13">
+  <link rel="stylesheet" href="css/fuentes.css?v=16">
 
-  <link rel="stylesheet" href="css/styles.css?v=13">
-  <link rel="stylesheet" href="css/legal.css?v=13">
-  <script src="js/script.js?v=13" defer></script>
-  <script src="js/cookies.js?v=13" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=16">
+  <link rel="stylesheet" href="css/legal.css?v=16">
+  <script src="js/script.js?v=16" defer></script>
+  <script src="js/cookies.js?v=16" defer></script>
 </head>
 
 <body>
@@ -124,6 +124,14 @@
                 <td data-label="¿Pide permiso?">No hace falta: no identifica a nadie y no sale de tu dispositivo</td>
               </tr>
               <tr>
+                <td data-label="Nombre"><code>presencia-<wbr>seleccion</code></td>
+                <td data-label="Tipo">Almacenamiento local (no es cookie)</td>
+                <td data-label="Quién">Propia · PRESENCIA</td>
+                <td data-label="Para qué">Recordar las prendas que marcaste con el botón «＋» para pedirlas juntas por WhatsApp. Guarda solo la categoría y el número de cada foto.</td>
+                <td data-label="Duración">Hasta que borres los datos del navegador; la lista se vacía al enviar el pedido o tocar «Vaciar»</td>
+                <td data-label="¿Pide permiso?">No hace falta: no identifica a nadie y no sale de tu dispositivo</td>
+              </tr>
+              <tr>
                 <td data-label="Nombre">Cookies de <strong>Google Maps</strong></td>
                 <td data-label="Tipo">Cookies de tercero</td>
                 <td data-label="Quién">Google LLC (EE.&nbsp;UU.)</td>
@@ -137,7 +145,8 @@
 
         <p>
           Sobre el almacenamiento local que usamos: solo se escribe <strong>en el momento en que tocas
-          «Aceptar» o «Rechazar»</strong>, nunca al abrir la página, y no contiene ningún identificador
+          «Aceptar» o «Rechazar», o cuando marcas una prenda con «＋»</strong>, nunca al abrir la
+          página, y no contiene ningún identificador
           único ni se envía a ningún servidor. Por eso no requiere consentimiento previo: no permite
           identificarte. Lo listamos igual, por transparencia.
         </p>
@@ -233,7 +242,7 @@
           <a href="terminos.html">Términos y condiciones</a>
           <a href="devoluciones.html">Cambios y devoluciones</a>
         </nav>
-        <p class="legal-fecha">Última actualización: 13 de septiembre de 2026</p>
+        <p class="legal-fecha">Última actualización: 2 de diciembre de 2026</p>
         <a class="btn btn-oro" href="index.html">Volver al inicio</a>
       </footer>
 
@@ -252,7 +261,15 @@
 
     <div class="footer-bajo">
       <p>© <span id="anio">2026</span> PRESENCIA · Tienda de Ropa — Cartagena, Colombia</p>
-      <p class="credito">Diseño y desarrollo: <strong>JX Enterprise</strong></p>
+      <p class="credito">
+        <!-- Firma de JX Enterprise. El dorado del enlace y del maletín es el sello de
+             JX y NO se adapta a la paleta del sitio; sí se adaptan el tono de
+             "Diseño y desarrollo:" (plateado, porque el pie es oscuro) y el destello
+             del brillo (blanco, por lo mismo). Estilos en css/styles.css. -->
+        <span class="jx-credito-etiqueta">Diseño y desarrollo:</span>
+        <a class="jx-firma" href="https://jx-enterprise.pages.dev/" target="_blank" rel="noopener noreferrer"
+           title="Visita la web de JX Enterprise"><span class="jx-firma-texto">JX Enterprise</span><svg class="jx-firma-maletin" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="jxOroFirma" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8C86A"/><stop offset="1" stop-color="#C9A84C"/></linearGradient></defs><path fill="url(#jxOroFirma)" d="M9.4 3.2h5.2a2.3 2.3 0 0 1 2.3 2.3v2.1h-1.9V5.7a.8.8 0 0 0-.8-.8H9.8a.8.8 0 0 0-.8.8v1.9H7.1V5.5a2.3 2.3 0 0 1 2.3-2.3Z"/><path fill="url(#jxOroFirma)" d="M3.8 8.2h16.4A1.8 1.8 0 0 1 22 10v2.4h-7.4v-.5a1.1 1.1 0 0 0-1.1-1.1h-3a1.1 1.1 0 0 0-1.1 1.1v.5H2V10a1.8 1.8 0 0 1 1.8-1.8Z"/><path fill="url(#jxOroFirma)" d="M2 14h7.4v.3a1.1 1.1 0 0 0 1.1 1.1h3a1.1 1.1 0 0 0 1.1-1.1V14H22v4.4a1.8 1.8 0 0 1-1.8 1.8H3.8A1.8 1.8 0 0 1 2 18.4V14Z"/></svg></a>
+      </p>
     </div>
   </footer>
 

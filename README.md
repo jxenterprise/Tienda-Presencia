@@ -57,6 +57,10 @@ Diseño y desarrollo: **JX Enterprise**.
   `FAQPage`, para que Google pueda mostrarlas desplegadas en los resultados.
 - Botón "volver arriba", sección activa resaltada en el menú y aparición escalonada
   de las fotos de cada categoría.
+- **Firma de JX Enterprise** en el pie de las 6 páginas: el nombre y un maletín en el
+  dorado de JX, enlazados a su web, con un brillo que cruza el texto y hace que el
+  maletín se meza. Se detiene sola si la persona pidió menos movimiento en su
+  dispositivo, y se pausa mientras el pie no está en pantalla para no gastar batería.
 - Sin frameworks: HTML + CSS + JavaScript puros. Cero dependencias, cero build.
 
 ---
@@ -154,14 +158,12 @@ después de publicar el cambio.
 
 ## Pendientes y tareas con fecha
 
-### ⏰ 1 de noviembre de 2026 — vence la promoción de domicilios
+### Domicilios (sin fecha de vencimiento)
 
-El cintillo del inicio dice **"Hasta el 31 de octubre"** y la pregunta frecuente
-"¿Hacen domicilios en Cartagena?" repite esa fecha. **El 1 de noviembre hay que
-renovarla o quitarla en los dos sitios** (`index.html`: `.hero-envio-tag`, la sección
-`#preguntas` y el bloque `FAQPage` del JSON-LD). Si no, la página queda prometiendo
-algo que dejó de ser cierto — que es justo lo que pasó con el letrero anterior,
-"Oferta por tiempo limitado", que estuvo un mes sin vencer nunca.
+El domicilio gratis en Cartagena es **permanente**: el 2 de diciembre de 2026 se quitó del
+cintillo la etiqueta con fecha. Si cambia, hay que corregirlo en todos estos sitios: el
+cintillo `.hero-envio`, la sección `#preguntas` y el `FAQPage` del JSON-LD (`index.html`),
+`devoluciones.html` y `llms.txt`.
 
 ### Reseñas de clientes
 
@@ -170,10 +172,6 @@ reales de la tienda. No se inventan reseñas: publicar opiniones falsas engaña 
 comprador y Google penaliza el marcado `Review` fraudulento. Cuando lleguen los
 testimonios de verdad, se sustituye el aviso por tarjetas `.resena-card` y recién ahí
 se añade el marcado correspondiente.
-
-### Categoría Conjuntos
-
-Sigue como "Próximamente", esperando las fotos.
 
 ## Cómo editar contenidos
 
@@ -188,6 +186,7 @@ Sigue como "Próximamente", esperando las fotos.
 | Dirección, horario o WhatsApp | ⚠️ **Lo cambia JX Enterprise** — ver advertencia abajo |
 | Colores o tipografías | `css/styles.css` → bloque `:root` al inicio |
 | Textos legales | `privacidad.html`, `cookies.html`, `terminos.html`, `devoluciones.html` |
+| Firma de JX Enterprise del pie | `index.html` y las otras 5 páginas (bloque `<p class="credito">`); estilos y animación en `css/styles.css`, sección "FIRMA DE JX ENTERPRISE" |
 | Marcas del filtro del catálogo | `index.html` → atributo `data-marca` de cada `.cat-foto`. Los chips se generan solos y solo salen las marcas con 2+ fotos |
 | Preguntas frecuentes | `index.html` → sección `#preguntas` **y** el bloque `FAQPage` del JSON-LD. **Los dos textos tienen que ser idénticos**, si no Google penaliza el marcado |
 | Reseñas de clientes | `index.html` → sección `#resenas`, hoy oculta y a la espera de testimonios reales |

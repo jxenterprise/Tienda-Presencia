@@ -533,28 +533,6 @@ body.scroll-bloqueado {
   color: var(--dorado);
 }
 
-.hero-envio-tag {
-  padding: .32rem .72rem;
-  border-radius: 999px;
-  background: var(--grad-oro-btn);
-  color: #2a1f05;
-  font-size: .68rem;
-  font-weight: 800;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-/* El latido solo para quien no pidió menos movimiento */
-@media (prefers-reduced-motion: no-preference) {
-  .hero-envio-tag { animation: pulso-oferta 2.6s ease-in-out infinite; }
-}
-
-@keyframes pulso-oferta {
-  0%, 100% { transform: scale(1);    box-shadow: 0 0 0 0 rgba(246, 211, 101, .5); }
-  50%      { transform: scale(1.05); box-shadow: 0 0 0 8px rgba(246, 211, 101, 0); }
-}
-
 .hero-imagen {
   grid-area: logo;
   position: relative;
@@ -1316,76 +1294,6 @@ body.scroll-bloqueado {
   color: var(--dorado-claro);
 }
 
-/* ---------- PREGUNTAS FRECUENTES ---------- */
-.faq {
-  padding-block: clamp(3.2rem, 8vw, 5rem);
-  background: var(--negro);
-}
-
-.faq-lista {
-  max-width: 68ch;
-  margin: 2rem auto 0;
-  display: grid;
-  gap: .7rem;
-}
-
-.faq-item {
-  border: 1px solid rgba(212, 160, 23, .28);
-  border-radius: var(--radio);
-  background: var(--carbon);
-  overflow: hidden;
-}
-
-.faq-item[open] { border-color: rgba(212, 160, 23, .55); }
-
-.faq-pregunta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  min-height: 56px;
-  padding: .9rem 1.1rem;
-  cursor: pointer;
-  font-weight: 600;
-  color: var(--crema);
-  list-style: none;                 /* Firefox */
-  transition: color var(--transicion);
-}
-
-.faq-pregunta::-webkit-details-marker { display: none; }   /* Safari/Chrome */
-
-.faq-item[open] .faq-pregunta { color: var(--dorado-claro); }
-
-/* Signo +/− dibujado con CSS: dos trazos, el vertical gira al abrir */
-.faq-signo {
-  position: relative;
-  flex-shrink: 0;
-  width: 18px;
-  height: 18px;
-}
-
-.faq-signo::before,
-.faq-signo::after {
-  content: "";
-  position: absolute;
-  inset: 50% 0 auto 0;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--dorado);
-  transform: translateY(-50%);
-  transition: transform var(--transicion);
-}
-
-.faq-signo::after { transform: translateY(-50%) rotate(90deg); }
-
-.faq-item[open] .faq-signo::after { transform: translateY(-50%) rotate(0deg); }
-
-.faq-respuesta {
-  padding: 0 1.1rem 1.1rem;
-  color: var(--gris-texto);
-  font-size: .97rem;
-}
-
 /* ---------- UBICACIÓN ---------- */
 .ubicacion {
   background: linear-gradient(180deg, var(--negro) 0%, var(--negro-2) 100%);
@@ -1586,7 +1494,139 @@ body.scroll-bloqueado {
   gap: .3rem;
 }
 
-.credito strong { color: var(--dorado-claro); letter-spacing: .04em; }
+/* ============================================================
+   FIRMA DE JX ENTERPRISE (pie de todas las páginas)
+   ============================================================
+   El dorado de "JX Enterprise" y del maletín es el sello de JX y va igual en
+   todas sus webs: NO usa la paleta de este sitio. Lo que sí se adapta a este
+   pie (que es oscuro, var(--negro)) es el plateado de "Diseño y desarrollo:"
+   y el destello blanco del brillo.
+
+   La animación dura 10s y tiene dos pasadas de 5s. Solo se mueve el maletín:
+   a las letras únicamente las cruza el brillo, nunca se desplazan.
+     0%–20%   el brillo entra por la derecha y cruza hacia la izquierda (2s)
+     20%–50%  pausa, con el brillo fuera del texto
+     50%–70%  el brillo entra por la izquierda y cruza hacia la derecha (2s)
+     70%–100% pausa
+   El maletín está a la derecha del texto, así que en la ida le toca primero
+   (~0,5s) y en la vuelta de último (~6,4s): de ahí los porcentajes de
+   @keyframes jx-maletin, calculados para que el balanceo caiga justo cuando
+   la franja de luz le pasa por encima. */
+
+.credito {
+  display: flex;
+  flex-wrap: wrap;              /* en pantallas muy angostas baja ordenado */
+  align-items: center;
+  justify-content: center;
+  gap: .4em;
+}
+
+/* Tono discreto del pie oscuro: plateado, de gris casi blanco a gris medio */
+.jx-credito-etiqueta {
+  background-image: linear-gradient(180deg, #F3F2EF 0%, #9B978E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 700;
+  letter-spacing: .05em;
+}
+
+.jx-firma {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;          /* el nombre y el maletín nunca se separan */
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-decoration: none;
+}
+
+/* El dorado JX va en dos capas sobre el MISMO elemento: la de abajo es el
+   degradado dorado fijo y la de arriba es la franja de brillo que se mueve.
+   Al ir las dos en un solo fondo recortado al texto, el brillo cruza "JX" y
+   "Enterprise" como una sola franja continua y no como dos reflejos sueltos. */
+.jx-firma-texto {
+  background-image:
+    linear-gradient(100deg, transparent 45%, rgba(255, 255, 255, .92) 50%, transparent 55%),
+    linear-gradient(180deg, #E8C86A 0%, #C9A84C 100%);
+  background-size: 300% 100%, 100% 100%;
+  background-position: -5% 0, 0 0;   /* en reposo la franja queda fuera, a la derecha */
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.jx-firma-maletin {
+  width: auto;
+  height: 1.05em;
+  margin-left: .4em;
+  flex-shrink: 0;
+  transform-origin: top center;     /* cuelga del asa, como un péndulo */
+}
+
+/* ---- Animación (solo si la persona no pidió menos movimiento) ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .jx-firma-texto { animation: jx-brillo 10s linear infinite; }
+  .jx-firma-maletin { animation: jx-maletin 10s linear infinite; }
+
+  /* Al pasar el mouse o llegar con el teclado, el ciclo baja de 10s a 4s.
+     Las dos animaciones usan los mismos porcentajes, así que cambiarles la
+     duración a la vez mantiene la sincronía entre brillo y maletín. */
+  .jx-firma:focus-visible .jx-firma-texto,
+  .jx-firma:focus-visible .jx-firma-maletin { animation-duration: 4s; }
+
+  @media (hover: hover) {
+    .jx-firma:hover .jx-firma-texto,
+    .jx-firma:hover .jx-firma-maletin { animation-duration: 4s; }
+  }
+
+  /* Lo pausa el JS mientras el pie no está en pantalla, para no gastar batería
+     animando algo que nadie ve. Los dos se pausan juntos. */
+  .jx-firma.jx-pausada .jx-firma-texto,
+  .jx-firma.jx-pausada .jx-firma-maletin { animation-play-state: paused; }
+}
+
+/* Recorrido de la franja, medido en navegador: el texto mide 102px y el centro del
+   maletín queda a 1,11 anchos de texto. Centro de la franja = 1,5 - 2 x posición.
+   Con estos valores pasa por el maletín a los 0,5s (ida) y a los 6,4s (vuelta). */
+@keyframes jx-brillo {
+  0%   { background-position: -5% 0, 0 0; }
+  20%  { background-position: 92.5% 0, 0 0; }
+  50%  { background-position: 92.5% 0, 0 0; }
+  70%  { background-position: -11.8% 0, 0 0; }
+  100% { background-position: -11.8% 0, 0 0; }
+
+  /* Resplandor suave solo mientras la franja está sobre las letras. Es drop-shadow y
+     no text-shadow: con el texto transparente, text-shadow se pinta ENCIMA del dorado. */
+  0%, 4%, 18%, 52%, 65%, 100% { filter: drop-shadow(0 0 0 rgba(232, 200, 106, 0)); }
+  8%, 14%, 56%, 62% { filter: drop-shadow(0 0 4px rgba(232, 200, 106, .4)); }
+}
+
+@keyframes jx-maletin {
+  /* IDA: se mece hacia la izquierda */
+  0%, 3.8% { transform: rotate(0deg); }
+  5%       { transform: rotate(18deg); }
+  7%       { transform: rotate(-7deg); }
+  8.5%     { transform: rotate(3deg); }
+  10%      { transform: rotate(0deg); }
+  /* VUELTA: se mece hacia la derecha */
+  62.8%    { transform: rotate(0deg); }
+  64%      { transform: rotate(-18deg); }
+  66%      { transform: rotate(7deg); }
+  67.5%    { transform: rotate(-3deg); }
+  69%, 100% { transform: rotate(0deg); }
+
+  /* Se ilumina solo mientras la franja le pasa por encima */
+  0%, 2.8%, 7.4%, 61.8%, 66.4%, 100% { filter: brightness(1) drop-shadow(0 0 0 rgba(232, 200, 106, 0)); }
+  5%, 64% { filter: brightness(1.45) drop-shadow(0 0 4px rgba(232, 200, 106, .85)); }
+}
+
+/* Contorno dorado fino para quien navega con teclado */
+.jx-firma:focus-visible {
+  outline: 2px solid #E8C86A;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
 
 /* ---------- Barra de selección múltiple ---------- */
 .seleccion-barra {
@@ -1690,7 +1730,8 @@ body.con-seleccion .ir-arriba {
    real (320–820px). En ≥900px la barra es ancha y no choca. */
 @media (max-width: 899px) {
   .footer-bajo-con-wa {
-    padding-bottom: calc(1.1rem + 58px + 1rem + env(safe-area-inset-bottom));
+    /* 58px de WhatsApp + 46px de "volver arriba", que va apilado encima */
+    padding-bottom: calc(1.1rem + 58px + .7rem + 46px + 1rem + env(safe-area-inset-bottom));
   }
 }
 

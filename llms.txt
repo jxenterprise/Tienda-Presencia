@@ -34,7 +34,8 @@
 
 - **Domicilios:** gratis dentro de Cartagena. A municipios cercanos se lleva con un
   costo que depende de la distancia y se confirma por WhatsApp antes de despachar.
-  No se hacen envíos a otras ciudades del país. La hora de entrega se coordina por WhatsApp.
+  También hay envíos a otras ciudades del país; el costo y el tiempo de entrega se
+  acuerdan por WhatsApp según el destino. La hora de entrega se coordina por WhatsApp.
 - **Medios de pago:** efectivo, Nequi, Daviplata y transferencia bancaria. En los
   domicilios se paga al recibir el pedido, nunca por adelantado.
 - **Cambios por talla o gusto:** 15 días calendario desde que se recibe la prenda,

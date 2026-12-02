@@ -943,4 +943,22 @@
     elegidas.forEach(function (id) { marcarBoton(fotoPorId[id], true); });
     pintarSeleccion();
   }
+
+  /* ---------- Firma de JX Enterprise en el pie ----------
+     Pausa el brillo y el balanceo del maletín mientras el pie no está en
+     pantalla: no tiene sentido gastar batería animando algo que nadie ve.
+     Se pausan los dos a la vez porque comparten la misma clase, así que al
+     volver siguen sincronizados. Si este JS no carga, la animación corre
+     igual: la pausa es una mejora, no un requisito. */
+  var firmaJX = document.querySelector('.jx-firma');
+
+  if (firmaJX && 'IntersectionObserver' in window) {
+    var observadorFirma = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (entrada) {
+        firmaJX.classList.toggle('jx-pausada', !entrada.isIntersecting);
+      });
+    }, { threshold: 0 });
+
+    observadorFirma.observe(firmaJX);
+  }
 })();
